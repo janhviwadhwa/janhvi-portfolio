@@ -1,0 +1,342 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 10%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 154, 139, 0.1);
+  box-shadow: 
+    0 10px 30px rgba(167, 139, 250, 0.12),
+    0 4px 10px rgba(255, 154, 139, 0.08);
+  transition: all 0.4s ease;
+}
+
+/* Navbar scroll effect */
+.navbar.scrolled {
+  padding: 15px 10%;
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid rgba(255, 154, 139, 0.2);
+  box-shadow: 
+    0 15px 40px rgba(167, 139, 250, 0.18),
+    0 5px 15px rgba(255, 154, 139, 0.12);
+}
+
+.navbar h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(
+    135deg,
+    #FF9A8B 0%,
+    #FF6B9D 25%,
+    #A78BFA 50%,
+    #06D6A0 75%,
+    #FFD166 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 300% 300%;
+  animation: gradientText 8s ease infinite;
+  letter-spacing: -0.5px;
+}
+
+@keyframes gradientText {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.navbar ul {
+  display: flex;
+  gap: 35px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #555;
+  font-weight: 600;
+  font-size: 1.05rem;
+  position: relative;
+  padding: 8px 0;
+  transition: all 0.3s ease;
+  letter-spacing: 0.3px;
+}
+
+.navbar a:hover {
+  color: #FF6B9D;
+  transform: translateY(-2px);
+}
+
+.navbar a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #FF9A8B, #FF6B9D);
+  border-radius: 2px;
+  transition: width 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+  z-index: 2;
+}
+
+.navbar a:hover::before {
+  width: 100%;
+}
+
+/* Active link */
+.navbar a.active {
+  color: #FF6B9D;
+  font-weight: 700;
+}
+
+.navbar a.active::before {
+  width: 100%;
+  background: #FF6B9D;
+}
+
+/* Navbar CTA button */
+.nav-cta {
+  background: linear-gradient(135deg, #FF9A8B, #FF6B9D);
+  color: white !important;
+  padding: 12px 28px !important;
+  border-radius: 30px;
+  margin-left: 20px;
+  transition: all 0.3s ease !important;
+  box-shadow: 
+    0 10px 25px rgba(255, 107, 157, 0.25),
+    0 5px 15px rgba(255, 154, 139, 0.15);
+  border: none;
+  font-weight: 700 !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.3), 
+    transparent
+  );
+  transition: left 0.6s;
+}
+
+.nav-cta:hover::before {
+  left: 100%;
+}
+
+.nav-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 15px 35px rgba(255, 107, 157, 0.35),
+    0 10px 20px rgba(255, 154, 139, 0.25);
+  color: white !important;
+}
+
+/* Mobile menu toggle */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 1001;
+}
+
+.menu-toggle span {
+  width: 30px;
+  height: 3px;
+  background: linear-gradient(90deg, #FF9A8B, #A78BFA);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(6px, 6px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* Responsive design */
+@media (max-width: 992px) {
+  .navbar {
+    padding: 18px 5%;
+  }
+  
+  .navbar.scrolled {
+    padding: 12px 5%;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar ul {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 300px;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(25px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+    border-left: 1px solid rgba(255, 154, 139, 0.1);
+  }
+  
+  .navbar ul.active {
+    right: 0;
+  }
+  
+  .menu-toggle {
+    display: flex;
+  }
+  
+  .navbar a {
+    font-size: 1.2rem;
+    padding: 10px 0;
+    color: #555;
+  }
+  
+  .navbar a:hover {
+    color: #FF6B9D;
+  }
+  
+  .nav-cta {
+    margin-left: 0;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #FF9A8B, #FF6B9D);
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar h2 {
+    font-size: 1.5rem;
+  }
+  
+  .navbar ul {
+    width: 100%;
+  }
+  
+  .navbar {
+    padding: 15px 5%;
+  }
+}
+
+/* Add this JavaScript for scroll and mobile menu */
+/*
+import React, { useState, useEffect } from 'react';
+import './Navbar.css';
+
+function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const toggleMenu = () => {
+    setMenuOpen(!menuOpen);
+  };
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
+  return (
+    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+      <h2>YourName</h2>
+      
+      <button 
+        className={`menu-toggle ${menuOpen ? 'active' : ''}`}
+        onClick={toggleMenu}
+        aria-label="Toggle menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <ul className={menuOpen ? 'active' : ''}>
+        <li><a href="#home" onClick={closeMenu}>Home</a></li>
+        <li><a href="#about" onClick={closeMenu}>About</a></li>
+        <li><a href="#skills" onClick={closeMenu}>Skills</a></li>
+        <li><a href="#projects" onClick={closeMenu}>Projects</a></li>
+        <li><a href="#experience" onClick={closeMenu}>Experience</a></li>
+        <li><a href="#research" onClick={closeMenu}>Research</a></li>
+        <li><a href="#contact" onClick={closeMenu}>Contact</a></li>
+        <li><a 
+          href="/resume.pdf" 
+          className="nav-cta" 
+          onClick={closeMenu}
+          download="YourName_Resume.pdf"
+        >
+          <i className="fas fa-download"></i> Resume
+        </a></li>
+      </ul>
+    </nav>
+  );
+}
+
+export default Navbar;
+*/
+
+/* Optional: Add icons to navbar links */
+.navbar a i {
+  margin-right: 8px;
+  font-size: 1.1rem;
+}
+
+/* Add subtle hover background for mobile menu items */
+@media (max-width: 768px) {
+  .navbar ul li {
+    width: 80%;
+    text-align: center;
+  }
+  
+  .navbar ul li a {
+    display: block;
+    padding: 15px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+  
+  .navbar ul li a:hover {
+    background: rgba(255, 107, 157, 0.1);
+    transform: translateX(-5px);
+  }
+  
+  .nav-cta:hover {
+    background: linear-gradient(135deg, #FF9A8B, #FF6B9D);
+  }
+}
